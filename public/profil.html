@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon profil — Progres</title>
+  <meta name="theme-color" content="#1b2540">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral" id="lateral">
+      <div class="marque"><img src="icons/icon-192.png" alt=""><span>Progres</span></div>
+      <nav class="menu" aria-label="Navigation principale">
+        <a href="modules.html">Modules</a>
+        <a href="etudiants.html">Étudiants</a>
+        <a href="appel.html">Appel</a>
+        <a href="justificatifs.html">Justificatifs</a>
+        <a href="notes.html">Notes</a>
+        <a href="bilan.html">Bilan et Excel</a>
+        <a href="profil.html" aria-current="page">Mon profil</a>
+      </nav>
+      <div class="bas"><strong id="nomEnseignant">…</strong><span id="gradeEnseignant"></span><br>
+        <button class="btn second petit" data-theme-toggle type="button">Mode sombre</button><br>
+        <button class="btn second petit" id="btnDeconnexion" type="button">Se déconnecter</button></div>
+    </aside>
+    <main class="contenu">
+      <div class="barre-haut">
+        <div><button class="btn second petit btn-menu" id="btnMenu" type="button" aria-controls="lateral">Menu</button>
+          <h1>Mon profil</h1><p class="aide">Ces informations figurent sur les fiches de présence et les fichiers Excel.</p></div>
+        
+      </div>
+
+      <section class="carte" style="max-width:640px">
+        <form id="formProfil">
+          <div class="grille">
+            <div class="champ"><label for="nom">Nom</label><input id="nom" required></div>
+            <div class="champ"><label for="prenom">Prénom</label><input id="prenom" required></div>
+            <div class="champ"><label for="grade">Grade</label><input id="grade" required></div>
+            <div class="champ"><label for="email">Email</label><input id="email" type="email" required></div>
+            <div class="champ"><label for="password">Nouveau mot de passe</label>
+              <input id="password" type="password" minlength="6" autocomplete="new-password" placeholder="Laisser vide pour ne pas changer"></div>
+          </div>
+          <div class="actions"><button class="btn" type="submit">Enregistrer</button></div>
+        </form>
+      </section>
+      <footer class="pied">
+        © 2026 Progres — Réalisé par CHERBI Karim, SAAI Imad Eddine, RAHMANI Abderrahmane · Master 2 RT, Université Saad Dahlab Blida 1
+      </footer>
+    </main>
+  </div>
+  <div id="toast" hidden role="status"></div>
+  <script src="js/api.js"></script>
+  <script src="js/profil.js"></script>
+</body>
+</html>

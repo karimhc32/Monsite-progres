@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion — Progres</title>
+  <meta name="theme-color" content="#1b2540">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <main class="accueil">
+    <button class="btn second petit" data-theme-toggle type="button">Mode sombre</button>
+    <section class="carte">
+      <div class="marque"><img src="icons/icon-192.png" alt=""><span>Progres</span></div>
+      <div class="onglets" role="tablist">
+        <button type="button" role="tab" id="ongletConnexion" aria-selected="true">Se connecter</button>
+        <button type="button" role="tab" id="ongletInscription" aria-selected="false">Créer un compte</button>
+      </div>
+      <form id="formConnexion">
+        <div class="champ"><label for="cEmail">Email</label><input id="cEmail" type="email" required autocomplete="username"></div>
+        <div class="champ"><label for="cPassword">Mot de passe</label><input id="cPassword" type="password" required autocomplete="current-password"></div>
+        <button class="btn" type="submit" style="width:100%">Se connecter</button>
+      </form>
+      <form id="formInscription" hidden>
+        <div class="grille" style="grid-template-columns:1fr 1fr">
+          <div class="champ"><label for="iNom">Nom</label><input id="iNom" required></div>
+          <div class="champ"><label for="iPrenom">Prénom</label><input id="iPrenom" required></div>
+        </div>
+        <div class="champ" style="margin-top:.8rem"><label for="iGrade">Grade</label>
+          <input id="iGrade" required placeholder="ex. Maître de conférences B"></div>
+        <div class="champ" style="margin-top:.8rem"><label for="iEmail">Email</label><input id="iEmail" type="email" required autocomplete="username"></div>
+        <div class="champ" style="margin:.8rem 0"><label for="iPassword">Mot de passe (6 caractères minimum)</label>
+          <input id="iPassword" type="password" minlength="6" required autocomplete="new-password"></div>
+        <button class="btn" type="submit" style="width:100%">Créer mon compte</button>
+      </form>
+    </section>
+    <footer class="pied" style="grid-row:2">
+      © 2026 Progres — Réalisé par CHERBI Karim, SAAI Imad Eddine, RAHMANI Abderrahmane · Master 2 RT, Université Saad Dahlab Blida 1
+    </footer>
+  </main>
+  <div id="toast" hidden role="status"></div>
+  <script src="js/api.js"></script>
+  <script src="js/connexion.js"></script>
+</body>
+</html>

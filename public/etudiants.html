@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Étudiants — Progres</title>
+  <meta name="theme-color" content="#1b2540">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral" id="lateral">
+      <div class="marque"><img src="icons/icon-192.png" alt=""><span>Progres</span></div>
+      <nav class="menu" aria-label="Navigation principale">
+        <a href="modules.html">Modules</a>
+        <a href="etudiants.html" aria-current="page">Étudiants</a>
+        <a href="appel.html">Appel</a>
+        <a href="justificatifs.html">Justificatifs</a>
+        <a href="notes.html">Notes</a>
+        <a href="bilan.html">Bilan et Excel</a>
+        <a href="profil.html">Mon profil</a>
+      </nav>
+      <div class="bas"><strong id="nomEnseignant">…</strong><span id="gradeEnseignant"></span><br>
+        <button class="btn second petit" data-theme-toggle type="button">Mode sombre</button><br>
+        <button class="btn second petit" id="btnDeconnexion" type="button">Se déconnecter</button></div>
+    </aside>
+    <main class="contenu">
+      <div class="barre-haut">
+        <div><button class="btn second petit btn-menu" id="btnMenu" type="button" aria-controls="lateral">Menu</button>
+          <h1>Étudiants</h1><p class="aide">Liste des étudiants du module de travail.</p></div>
+        <div class="choix-module"><label for="moduleSelect">Module de travail</label>
+        <select id="moduleSelect"><option value="">Aucun module</option></select></div>
+      </div>
+
+      <section class="carte">
+        <h2>Importer depuis Excel ou CSV</h2>
+        <p class="aide">Colonnes attendues : matricule, nom, prénom, groupe, email (en-têtes sur la première ligne).</p>
+        <form id="formImport" class="actions" style="margin-top:0">
+          <input type="file" id="fichierImport" accept=".xlsx,.xls,.csv" required style="max-width:340px">
+          <button class="btn" type="submit">Importer</button>
+        </form>
+      </section>
+      <section class="carte">
+        <h2 id="titreFormEtudiant">Ajouter un étudiant</h2>
+        <form id="formEtudiant">
+          <input type="hidden" id="etudiantId">
+          <div class="grille">
+            <div class="champ"><label for="matricule">Matricule</label><input id="matricule" required></div>
+            <div class="champ"><label for="nom">Nom</label><input id="nom" required></div>
+            <div class="champ"><label for="prenom">Prénom</label><input id="prenom" required></div>
+            <div class="champ"><label for="groupe">Groupe</label><input id="groupe"></div>
+            <div class="champ"><label for="email">Email</label><input id="email" type="email"></div>
+          </div>
+          <div class="actions"><button class="btn" type="submit">Enregistrer</button>
+            <button class="btn second" type="button" id="btnAnnuler" hidden>Annuler</button></div>
+        </form>
+      </section>
+      <section class="carte">
+        <div class="grille" style="margin-bottom:1rem">
+          <div class="champ"><label for="recherche">Rechercher</label><input id="recherche" type="search" placeholder="Nom, prénom ou matricule"></div>
+          <div class="champ"><label for="filtreGroupe">Groupe</label><select id="filtreGroupe"><option value="">Tous les groupes</option></select></div>
+        </div>
+        <p class="aide" id="compteur"></p>
+        <div class="table-defil"><table>
+          <thead><tr><th>Matricule</th><th>Nom</th><th>Prénom</th><th>Groupe</th><th>Email</th><th></th></tr></thead>
+          <tbody id="listeEtudiants"></tbody>
+        </table></div>
+        <p class="vide" id="videEtudiants" hidden>Aucun étudiant à afficher.</p>
+      </section>
+      <template id="tplEtudiant"><tr>
+        <td data-champ="matricule"></td><td data-champ="nom"></td><td data-champ="prenom"></td>
+        <td data-champ="groupe"></td><td data-champ="email"></td>
+        <td><button class="btn second petit" data-action="modifier" type="button">Modifier</button>
+          <button class="btn danger petit" data-action="supprimer" type="button">Supprimer</button></td>
+      </tr></template>
+      <template id="tplOptionGroupe"><option></option></template>
+      <footer class="pied">
+        © 2026 Progres — Réalisé par CHERBI Karim, SAAI Imad Eddine, RAHMANI Abderrahmane · Master 2 RT, Université Saad Dahlab Blida 1
+      </footer>
+    </main>
+  </div>
+  <div id="toast" hidden role="status"></div>
+  <script src="js/api.js"></script>
+  <script src="js/etudiants.js"></script>
+</body>
+</html>

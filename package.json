@@ -1,0 +1,17 @@
+{
+  "name": "presences-enseignant",
+  "version": "1.0.0",
+  "description": "Application web installable (PWA) de gestion des présences, justificatifs et notes",
+  "main": "server/server.js",
+  "scripts": { "start": "node server/server.js" },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.5.0",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "xlsx": "^0.18.5",
+    "exceljs": "^4.4.0"
+  }
+}

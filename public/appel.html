@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appel — Progres</title>
+  <meta name="theme-color" content="#1b2540">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral" id="lateral">
+      <div class="marque"><img src="icons/icon-192.png" alt=""><span>Progres</span></div>
+      <nav class="menu" aria-label="Navigation principale">
+        <a href="modules.html">Modules</a>
+        <a href="etudiants.html">Étudiants</a>
+        <a href="appel.html" aria-current="page">Appel</a>
+        <a href="justificatifs.html">Justificatifs</a>
+        <a href="notes.html">Notes</a>
+        <a href="bilan.html">Bilan et Excel</a>
+        <a href="profil.html">Mon profil</a>
+      </nav>
+      <div class="bas"><strong id="nomEnseignant">…</strong><span id="gradeEnseignant"></span><br>
+        <button class="btn second petit" data-theme-toggle type="button">Mode sombre</button><br>
+        <button class="btn second petit" id="btnDeconnexion" type="button">Se déconnecter</button></div>
+    </aside>
+    <main class="contenu">
+      <div class="barre-haut">
+        <div><button class="btn second petit btn-menu" id="btnMenu" type="button" aria-controls="lateral">Menu</button>
+          <h1>Appel</h1><p class="aide">Créez une séance, imprimez la fiche, puis saisissez ou scannez l'appel.</p></div>
+        <div class="choix-module"><label for="moduleSelect">Module de travail</label>
+        <select id="moduleSelect"><option value="">Aucun module</option></select></div>
+      </div>
+
+      <section class="carte">
+        <h2>Nouvelle séance</h2>
+        <form id="formSeance">
+          <div class="grille">
+            <div class="champ"><label for="date">Date</label><input type="date" id="date" required></div>
+            <div class="champ"><label for="type">Type</label><select id="type" required></select></div>
+            <div class="champ"><label for="groupeSeance">Groupe</label>
+              <select id="groupeSeance"><option value="">Tous les groupes</option></select></div>
+            <div class="champ"><label for="intituleSeance">Intitulé</label><input id="intituleSeance" placeholder="ex. Chapitre 2"></div>
+          </div>
+          <div class="actions">
+            <button class="btn" type="submit">Créer la séance</button>
+            <button class="btn second" type="button" id="btnFicheVierge">Imprimer une fiche vierge</button>
+          </div>
+        </form>
+      </section>
+      <section class="carte" id="blocAppel" hidden>
+        <h2 id="titreAppel">Appel</h2>
+        <p class="aide" id="infoAppel"></p>
+        <div class="grille">
+          <div class="champ"><label for="photoFiche">Photo de la fiche remplie à la main</label>
+            <input type="file" id="photoFiche" accept="image/*"></div>
+          <div class="champ"><span class="aide">&nbsp;</span>
+            <button class="btn second" type="button" id="btnLire" disabled>Lire la fiche et cocher automatiquement</button></div>
+        </div>
+        <progress id="progression" max="100" value="0" hidden></progress>
+        <p class="aide" id="resultatLecture"></p>
+        <details class="no-print"><summary class="aide">Texte lu par l'application</summary><pre id="texteLu" class="aide" style="white-space:pre-wrap"></pre></details>
+        <img id="apercuPhoto" class="apercu-fiche" alt="Photo de la fiche de présence" hidden>
+        <div id="listeAppel"></div>
+        <div class="actions">
+          <button class="btn" type="button" id="btnEnregistrer">Enregistrer l'appel</button>
+          <button class="btn second" type="button" id="btnTousPresents">Tous présents</button>
+          <button class="btn second" type="button" id="btnFermer">Fermer</button>
+        </div>
+      </section>
+      <section class="carte">
+        <h2>Séances du module</h2>
+        <div class="table-defil"><table>
+          <thead><tr><th>Date</th><th>Type</th><th>Groupe</th><th>Intitulé</th><th>Présents</th><th>Absents</th><th></th></tr></thead>
+          <tbody id="listeSeances"></tbody>
+        </table></div>
+        <p class="vide" id="videSeances" hidden>Aucune séance pour ce module.</p>
+      </section>
+      <template id="tplSeance"><tr>
+        <td data-champ="date"></td><td data-champ="type"></td><td data-champ="groupe"></td>
+        <td data-champ="intitule"></td><td data-champ="presents"></td><td data-champ="absents"></td>
+        <td><button class="btn petit" data-action="ouvrir" type="button">Ouvrir l'appel</button>
+          <a class="btn second petit" data-champ="lienFiche">Fiche</a>
+          <button class="btn danger petit" data-action="supprimer" type="button">Supprimer</button></td>
+      </tr></template>
+      <template id="tplLigneAppel"><div class="ligne-appel">
+        <div class="qui"><strong data-champ="identite"></strong><small data-champ="matricule"></small></div>
+        <div class="bascule">
+          <label><input type="radio" value="1"><span>Présent</span></label>
+          <label><input type="radio" value="0"><span>Absent</span></label>
+        </div></div></template>
+      <template id="tplOptionGroupe"><option></option></template>
+      <footer class="pied">
+        © 2026 Progres — Réalisé par CHERBI Karim, SAAI Imad Eddine, RAHMANI Abderrahmane · Master 2 RT, Université Saad Dahlab Blida 1
+      </footer>
+    </main>
+  </div>
+  <div id="toast" hidden role="status"></div>
+  <script src="js/api.js"></script>
+  <script src="js/appel.js"></script>
+</body>
+</html>

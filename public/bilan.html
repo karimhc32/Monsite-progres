@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bilan et fichier Excel — Progres</title>
+  <meta name="theme-color" content="#1b2540">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral" id="lateral">
+      <div class="marque"><img src="icons/icon-192.png" alt=""><span>Progres</span></div>
+      <nav class="menu" aria-label="Navigation principale">
+        <a href="modules.html">Modules</a>
+        <a href="etudiants.html">Étudiants</a>
+        <a href="appel.html">Appel</a>
+        <a href="justificatifs.html">Justificatifs</a>
+        <a href="notes.html">Notes</a>
+        <a href="bilan.html" aria-current="page">Bilan et Excel</a>
+        <a href="profil.html">Mon profil</a>
+      </nav>
+      <div class="bas"><strong id="nomEnseignant">…</strong><span id="gradeEnseignant"></span><br>
+        <button class="btn second petit" data-theme-toggle type="button">Mode sombre</button><br>
+        <button class="btn second petit" id="btnDeconnexion" type="button">Se déconnecter</button></div>
+    </aside>
+    <main class="contenu">
+      <div class="barre-haut">
+        <div><button class="btn second petit btn-menu" id="btnMenu" type="button" aria-controls="lateral">Menu</button>
+          <h1>Bilan et fichier Excel</h1><p class="aide">Absences, notes, moyenne et décision de chaque étudiant.</p></div>
+        <div class="choix-module"><label for="moduleSelect">Module de travail</label>
+        <select id="moduleSelect"><option value="">Aucun module</option></select></div>
+      </div>
+
+      <section class="carte">
+        <div class="actions" style="margin:0 0 1rem"><a class="btn" id="lienExcel">Télécharger le fichier Excel (.xlsx)</a>
+          <span class="aide">Contient le bilan, la fiche de présence récapitulative et la liste des absences.</span></div>
+        <div class="table-defil"><table>
+          <thead><tr><th>Matricule</th><th>Nom</th><th>Prénom</th><th>Groupe</th>
+            <th class="num">Abs. justifiées</th><th class="num">Abs. non justifiées</th>
+            <th class="col-td num">TD</th><th class="col-tp num">TP</th><th class="num">Examen</th>
+            <th class="num">Moyenne</th><th>Décision</th></tr></thead>
+          <tbody id="listeBilan"></tbody>
+        </table></div>
+        <p class="vide" id="videBilan" hidden>Aucun étudiant dans ce module.</p>
+      </section>
+      <template id="tplBilan"><tr>
+        <td data-champ="matricule"></td><td data-champ="nom"></td><td data-champ="prenom"></td><td data-champ="groupe"></td>
+        <td class="num" data-champ="abs_j"></td><td class="num" data-champ="abs_nj"></td>
+        <td class="col-td num" data-champ="td"></td><td class="col-tp num" data-champ="tp"></td>
+        <td class="num" data-champ="exam"></td><td class="num"><strong data-champ="moyenne"></strong></td>
+        <td><span class="badge" data-champ="decision"></span></td>
+      </tr></template>
+      <footer class="pied">
+        © 2026 Progres — Réalisé par CHERBI Karim, SAAI Imad Eddine, RAHMANI Abderrahmane · Master 2 RT, Université Saad Dahlab Blida 1
+      </footer>
+    </main>
+  </div>
+  <div id="toast" hidden role="status"></div>
+  <script src="js/api.js"></script>
+  <script src="js/bilan.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiche de présence — Progres</title>
+  <meta name="theme-color" content="#1b2540">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral" id="lateral">
+      <div class="marque"><img src="icons/icon-192.png" alt=""><span>Progres</span></div>
+      <nav class="menu" aria-label="Navigation principale">
+        <a href="modules.html">Modules</a>
+        <a href="etudiants.html">Étudiants</a>
+        <a href="appel.html">Appel</a>
+        <a href="justificatifs.html">Justificatifs</a>
+        <a href="notes.html">Notes</a>
+        <a href="bilan.html">Bilan et Excel</a>
+        <a href="profil.html">Mon profil</a>
+      </nav>
+      <div class="bas"><strong id="nomEnseignant">…</strong><span id="gradeEnseignant"></span><br>
+        <button class="btn second petit" data-theme-toggle type="button">Mode sombre</button><br>
+        <button class="btn second petit" id="btnDeconnexion" type="button">Se déconnecter</button></div>
+    </aside>
+    <main class="contenu">
+      <div class="barre-haut">
+        <div><button class="btn second petit btn-menu" id="btnMenu" type="button" aria-controls="lateral">Menu</button>
+          <h1>Fiche de présence</h1><p class="aide">Aperçu avant impression.</p></div>
+        <div class="choix-module"><label for="moduleSelect">Module de travail</label>
+        <select id="moduleSelect"><option value="">Aucun module</option></select></div>
+      </div>
+
+      <div class="actions no-print"><button class="btn" id="btnImprimer" type="button">Imprimer</button>
+        <a class="btn second" href="appel.html">Retour à l'appel</a></div>
+      <article class="fiche">
+        <h1>Fiche de présence</h1>
+        <div class="entete">
+          <div><strong>Module :</strong> <span id="fModule"></span></div>
+          <div><strong>Enseignant :</strong> <span id="fEnseignant"></span></div>
+          <div><strong>Date :</strong> <span id="fDate"></span></div>
+          <div><strong>Type :</strong> <span id="fType"></span></div>
+          <div><strong>Groupe :</strong> <span id="fGroupe"></span></div>
+          <div><strong>Intitulé :</strong> <span id="fIntitule"></span></div>
+        </div>
+        <p class="aide">Écrire lisiblement en majuscules d'imprimerie : matricule, nom et prénom, un étudiant par ligne.</p>
+        <table>
+          <thead><tr><th>N°</th><th>Matricule</th><th>Nom</th><th>Prénom</th><th class="signature">Signature</th></tr></thead>
+          <tbody id="listeFiche"></tbody>
+        </table>
+      </article>
+      <template id="tplLigneFiche"><tr>
+        <td data-champ="numero"></td><td data-champ="matricule"></td><td data-champ="nom"></td>
+        <td data-champ="prenom"></td><td></td></tr></template>
+      <footer class="pied no-print">
+        © 2026 Progres — Réalisé par CHERBI Karim, SAAI Imad Eddine, RAHMANI Abderrahmane · Master 2 RT, Université Saad Dahlab Blida 1
+      </footer>
+    </main>
+  </div>
+  <div id="toast" hidden role="status"></div>
+  <script src="js/api.js"></script>
+  <script src="js/fiche.js"></script>
+</body>
+</html>

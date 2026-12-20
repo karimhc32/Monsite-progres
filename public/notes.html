@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes — Progres</title>
+  <meta name="theme-color" content="#1b2540">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral" id="lateral">
+      <div class="marque"><img src="icons/icon-192.png" alt=""><span>Progres</span></div>
+      <nav class="menu" aria-label="Navigation principale">
+        <a href="modules.html">Modules</a>
+        <a href="etudiants.html">Étudiants</a>
+        <a href="appel.html">Appel</a>
+        <a href="justificatifs.html">Justificatifs</a>
+        <a href="notes.html" aria-current="page">Notes</a>
+        <a href="bilan.html">Bilan et Excel</a>
+        <a href="profil.html">Mon profil</a>
+      </nav>
+      <div class="bas"><strong id="nomEnseignant">…</strong><span id="gradeEnseignant"></span><br>
+        <button class="btn second petit" data-theme-toggle type="button">Mode sombre</button><br>
+        <button class="btn second petit" id="btnDeconnexion" type="button">Se déconnecter</button></div>
+    </aside>
+    <main class="contenu">
+      <div class="barre-haut">
+        <div><button class="btn second petit btn-menu" id="btnMenu" type="button" aria-controls="lateral">Menu</button>
+          <h1>Notes</h1><p class="aide">Saisie par groupe. La moyenne se calcule pendant la saisie (notes de 0 à 20).</p></div>
+        <div class="choix-module"><label for="moduleSelect">Module de travail</label>
+        <select id="moduleSelect"><option value="">Aucun module</option></select></div>
+      </div>
+
+      <section class="carte">
+        <div class="champ" style="max-width:240px;margin-bottom:1rem"><label for="filtreGroupe">Groupe</label>
+          <select id="filtreGroupe"><option value="">Tous les groupes</option></select></div>
+        <p class="aide" id="infoCoefs"></p>
+        <div class="table-defil"><table>
+          <thead><tr><th>Matricule</th><th>Nom</th><th>Prénom</th>
+            <th class="col-td">TD</th><th class="col-tp">TP</th><th>Examen</th><th class="num">Moyenne</th></tr></thead>
+          <tbody id="listeNotes"></tbody>
+        </table></div>
+        <p class="vide" id="videNotes" hidden>Aucun étudiant dans ce groupe.</p>
+        <div class="actions"><button class="btn" type="button" id="btnEnregistrerNotes">Enregistrer les notes</button></div>
+      </section>
+      <template id="tplNote"><tr>
+        <td data-champ="matricule"></td><td data-champ="nom"></td><td data-champ="prenom"></td>
+        <td class="col-td"><input type="number" min="0" max="20" step="0.25" data-note="td" aria-label="Note TD"></td>
+        <td class="col-tp"><input type="number" min="0" max="20" step="0.25" data-note="tp" aria-label="Note TP"></td>
+        <td><input type="number" min="0" max="20" step="0.25" data-note="exam" aria-label="Note d'examen"></td>
+        <td class="num"><strong data-champ="moyenne">—</strong></td>
+      </tr></template>
+      <template id="tplOptionGroupe"><option></option></template>
+      <footer class="pied">
+        © 2026 Progres — Réalisé par CHERBI Karim, SAAI Imad Eddine, RAHMANI Abderrahmane · Master 2 RT, Université Saad Dahlab Blida 1
+      </footer>
+    </main>
+  </div>
+  <div id="toast" hidden role="status"></div>
+  <script src="js/api.js"></script>
+  <script src="js/notes.js"></script>
+</body>
+</html>
